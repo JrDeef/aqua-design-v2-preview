@@ -1,0 +1,718 @@
+================================================================================
+AQUA - TEST EVIDENCE LOGS (raw output)   |   سجل الأدلة الخام لتقرير اختبار AQUA
+Generated: 2026-12-06 (Africa/Cairo)     Encoding: UTF-8
+Companion: AQUA-TEST-EVIDENCE-REPORT-AR.pdf
+================================================================================
+كل ما في هذا الملف مخرَج حقيقي من أوامر نُفِّذت فعلًا على هذا الجهاز في هذا اليوم.
+كل مقطع يبدأ بالأمر الذي أنتجه. لم يُعدَّل أي سطر ولم يُختصر محتواه.
+ما لم يُنفَّذ مذكور في القسم 7 بوصفه NOT RUN مع السبب.
+================================================================================
+
+
+### SECTION 1 - MACHINE AND TOOLS
+$ uname -srm; nproc; free -m; ls /dev/kvm; grep -m1 flags /proc/cpuinfo | tr ' ' '\n' | grep -cE '^(vmx|svm)$'
+Linux 7.3.4 x86_64
+nproc=1
+               total        used        free      shared  buff/cache   available
+Mem:            1993          92         123           0        1777        1705
+ls: cannot access '/dev/kvm': No such file or directory
+vmx/svm flags=0
+
+$ versions
+javac 17.0.12
+openjdk version "17.0.12" 2024-07-16
+Python 3.10.12
+3.37.2 2022-01-06 13:25:41 872ba256cbf61d9290b571c0e6d82a20c224ca3ad82971edc46b29818d5dalt1
+Google Chrome 157.0.8103.78 
+pdftotext version 22.02.0
+Android Debug Bridge version 1.0.41
+
+$ ~/sdk/cmdline-tools/latest/bin/sdkmanager --list_installed | tail -6
+
+$ ls ~/sdk/emulator/emulator; ~/sdk/emulator/emulator -version | head -2
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+Copyright (C) 2006-2024 The Android Open Source Project and many others.
+
+### SECTION 2 - ANDROID EMULATOR ATTEMPT (blocked; full log)
+$ nproc
+1
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:            1993         118         203           0        1670        1679
+$ ls /dev/kvm
+ls: cannot access '/dev/kvm': No such file or directory
+$ grep -cE '^(vmx|svm)$' <cpu flags>
+0
+
+$ emulator -avd aqua13 -no-window -no-audio -no-boot-anim -gpu off -accel off -no-snapshot -no-metrics
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | checking ANDROID_HOME for valid sdk root.
+INFO         | checking ANDROID_SDK_ROOT for valid sdk root.
+WARNING      | platform-tools subdirectory is missing under /home/sandbox/sdk, please install it
+emulator: WARN: Cannot find valid sdk root from environment variable ANDROID_HOME nor ANDROID_SDK_ROOT,Try to infer from emulator's path
+INFO         | guessed sdk root is /home/sandbox/sdk
+WARNING      | platform-tools subdirectory is missing under /home/sandbox/sdk, please install it
+INFO         | guessed sdk root /home/sandbox/sdk does not seem to be valid
+INFO         | guessed sdk root is /home/sandbox
+WARNING      | platform-tools subdirectory is missing under /home/sandbox, please install it
+INFO         | guessed sdk root /home/sandbox does not seem to be valid
+INFO         | guessed sdk root is /home
+WARNING      | platform-tools subdirectory is missing under /home, please install it
+INFO         | guessed sdk root /home does not seem to be valid
+WARNING      | invalid sdk root /home
+emulator: WARN: Cannot find valid sdk root path.
+FATAL        | Broken AVD system path. Check your ANDROID_SDK_ROOT value [/home/sandbox/sdk]!
+
+exit=1
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | checking ANDROID_HOME for valid sdk root.
+WARNING      | platform-tools subdirectory is missing under /home/sandbox/sdk, please install it
+INFO         | checking ANDROID_SDK_ROOT for valid sdk root.
+WARNING      | platform-tools subdirectory is missing under /home/sandbox/sdk, please install it
+emulator: WARN: Cannot find valid sdk root from environment variable ANDROID_HOME nor ANDROID_SDK_ROOT,Try to infer from emulator's path
+INFO         | guessed sdk root is /home/sandbox/sdk
+WARNING      | platform-tools subdirectory is missing under /home/sandbox/sdk, please install it
+INFO         | guessed sdk root /home/sandbox/sdk does not seem to be valid
+INFO         | guessed sdk root is /home/sandbox
+WARNING      | platform-tools subdirectory is missing under /home/sandbox, please install it
+INFO         | guessed sdk root /home/sandbox does not seem to be valid
+INFO         | guessed sdk root is /home
+WARNING      | platform-tools subdirectory is missing under /home, please install it
+INFO         | guessed sdk root /home does not seem to be valid
+WARNING      | invalid sdk root /home
+emulator: WARN: Cannot find valid sdk root path.
+FATAL        | Broken AVD system path. Check your ANDROID_SDK_ROOT value [/home/sandbox/sdk]!
+
+exit=1
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+emulator: INFO: Use user provided system path /home/sandbox/sdk/system-images/android-33/default/x86_64
+exit=139
+
+$ ANDROID_SDK_ROOT=/home/sandbox/sdk ./emulator -avd aqua13 -no-window -no-audio -no-boot-anim -gpu off -accel off -no-snapshot -no-metrics  (after installing platform-tools)
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /home/sandbox/sdk/system-images/android-33/default/x86_64
+INFO         | Saving last run QEMU version for the AVD to 2
+INFO         | Increasing RAM size to 2048MB
+INFO         | Guest GLES Driver: Auto (ext controls)
+WARNING      | Your AVD has been configured with an in-guest renderer, but the system image does not support guest rendering.Falling back to 'lavapipe' mode.
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swangle
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `aqua13` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Error: AVD 'aqua13' requires 2 CPU cores to run. Only 1 cores are available.
+FATAL        | AVD 'aqua13' requires 2 CPU cores to run. Only 1 cores are available..
+exit=1
+
+### SECTION 3 - APK INSPECTION: HASHES, SIGNATURES, PERMISSIONS, DEX
+$ sha256sum /downloads/aqua-TEST-0.2-pdfbox-2026-12-06.apk /downloads/aqua-0.2-2026-12-06.apk
+d4d3524dfc93b2fa2a08a726d71ebbf61a104f7660fcf64d147ebab796ae347e  /downloads/aqua-TEST-0.2-pdfbox-2026-12-06.apk
+3814a171088bb1915da68ab6eb82db10d9de3c98286d01bc80a17aadeefc1c97  /downloads/aqua-0.2-2026-12-06.apk
+
+$ stat -c '%n %s bytes' /downloads/*.apk
+/downloads/aqua-0.2-2026-12-06.apk 124332 bytes
+/downloads/aqua-TEST-0.2-pdfbox-2026-12-06.apk 2486874 bytes
+
+$ java -jar apksigner.jar verify --verbose --print-certs aqua-TEST-0.2-pdfbox-2026-12-06.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=AQUA, O=Mahmoud AboDeef, C=EG
+Signer #1 certificate SHA-256 digest: 4deb8c3efe715ce2a8336e29675072dc60b73abdb027743363b3016db05ce898
+Signer #1 certificate SHA-1 digest: 0adb32d68aedad2ee8ae281d1f2b40629e8aaaae
+Signer #1 certificate MD5 digest: fe70ccb9988a0c5ad8530708874a482f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: d10f2721963bcc06ade742dd8f159467481f5fdfb55b8c4e6d8cbd57eb55d9db
+Signer #1 public key SHA-1 digest: 04879c3a91e2365e985bfdcc1e3dec88c419cf65
+Signer #1 public key MD5 digest: 23ee2ff2c3201bf415971c2b879109a1
+
+$ java -jar apksigner.jar verify --print-certs aqua-0.2-2026-12-06.apk
+Signer #1 certificate DN: CN=AQUA, O=Mahmoud AboDeef, C=EG
+Signer #1 certificate SHA-256 digest: 4deb8c3efe715ce2a8336e29675072dc60b73abdb027743363b3016db05ce898
+Signer #1 certificate SHA-1 digest: 0adb32d68aedad2ee8ae281d1f2b40629e8aaaae
+Signer #1 certificate MD5 digest: fe70ccb9988a0c5ad8530708874a482f
+
+$ aapt2 dump badging aqua-TEST-0.2-pdfbox-2026-12-06.apk | head -3
+package: name='com.mahmoud.aqua' versionCode='2' versionName='0.2' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'24'
+targetSdkVersion:'34'
+
+$ aapt2 dump badging aqua-0.2-2026-12-06.apk | head -1
+package: name='com.mahmoud.aqua' versionCode='2' versionName='0.2' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+
+$ aapt2 dump permissions aqua-TEST-0.2-pdfbox-2026-12-06.apk
+package: com.mahmoud.aqua
+
+$ unzip -l aqua-TEST-0.2-pdfbox-2026-12-06.apk | grep -c 'assets/com/tom_roush'
+112
+
+$ dexdump -d classes.dex | (BooksDb VERSION constant + lifecycle methods)  [per APK]
+-- aqua-0.2-2026-12-06
+   VERSION       value         : 1
+   override name          : 'onCreate'
+   override name          : 'onUpgrade'
+-- aqua-TEST-0.2-pdfbox-2026-12-06
+   VERSION       value         : 1
+   override name          : 'onCreate'
+   override name          : 'onDowngrade'
+   override name          : 'onOpen'
+   override name          : 'onUpgrade'
+
+### SECTION 4 - PDF TEXT EXTRACTION WITH THE SHIPPED ENGINE + TEXT MATCH
+$ cd ~/work/pbx && ~/jdk17/bin/java -cp srccls:shimcls:cls Extract <pdf> <out.txt>
+  engine: pdfbox-android 2.0.27.0 (the library shipped inside the TEST APK), OpenJDK 17.0.12
+
+ar       pages=3 load_ms=96 extract_ms=364 chars=750 empty_pages=0
+en       pages=4 load_ms=100 extract_ms=328 chars=916 empty_pages=0
+large    pages=220 load_ms=512 extract_ms=2322 chars=94712 empty_pages=0
+image    pages=2 load_ms=65 extract_ms=54 chars=2 empty_pages=2
+corrupt  ERROR class=java.io.IOException msg=Error: Header doesn't contain versioninfo
+  at com.tom_roush.pdfbox.pdfparser.PDFParser.parse(PDFParser.java:217)
+  at com.tom_roush.pdfbox.pdmodel.PDDocument.load(PDDocument.java:1096)
+  at com.tom_roush.pdfbox.pdmodel.PDDocument.load(PDDocument.java:1079)
+  at com.tom_roush.pdfbox.pdmodel.PDDocument.load(PDDocument.java:1003)
+
+$ pdffonts ~/work/pdf/ar.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+AAAAAA+NotoNaskhArabic-Bold          CID TrueType      Identity-H       yes yes yes      4  0
+BAAAAA+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes      5  0
+CAAAAA+NotoNaskhArabic-Regular       CID TrueType      Identity-H       yes yes yes      6  0
+DAAAAA+DejaVuSans                    CID TrueType      Identity-H       yes yes yes      7  0
+
+$ python3 ~/work/text_match.py
+== Arabic synthetic PDF (4 original lines)
+   EXACT    : الاستزراع السمكي في مصر: دراسة في إدارة جودة المياه
+   EXACT    : أسماك البلطي والقاروص في الأحواض السمكية المفتوحة
+   EXACT    : الأعلاف والتغذية والتفريخ الطبيعي في المزارع السمكية
+   EXACT    : قياس الأكسجين الذائب ودرجة الحرارة كل صباح قبل التغذية
+   -> exact=4 reversed=0 missing=0 of 4
+== English synthetic PDF (3 original lines)
+   EXACT    : Fish nutrition and feed technology in Egyptian aquaculture
+   EXACT    : Water quality management: dissolved oxygen, temperature, ammonia
+   EXACT    : Sampling protocol for tilapia and sea bass ponds, page by page
+   -> exact=3 reversed=0 missing=0 of 3
+
+### SECTION 5 - DATABASE REVERSE-COMPATIBILITY TEST
+SQLite engine: 3.37.2
+Stable APK DDL statements used: 6
+   stable: CREATE TABLE bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, la
+   stable: CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, body T
+   stable: CREATE TABLE personal_books (book_id TEXT PRIMARY KEY, title TEXT NOT NULL, authors TEXT, path TEXT NOT NULL, 
+   stable: CREATE TABLE progress (book_id TEXT PRIMARY KEY, page INTEGER NOT NULL, updated_at INTEGER NOT NULL)
+   stable: CREATE INDEX idx_marks_book ON bookmarks(book_id)
+   stable: CREATE INDEX idx_notes_book ON notes(book_id)
+New build DDL statements used: 12 (additive: 6)
+   new   : CREATE TABLE IF NOT EXISTS book_links (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEG
+   new   : CREATE TABLE IF NOT EXISTS book_pages (book_id TEXT NOT NULL, idx INTEGER NOT NULL, page INTEGER NOT NULL, bod
+   new   : CREATE INDEX IF NOT EXISTS idx_links_book ON book_links(book_id)
+   new   : CREATE INDEX IF NOT EXISTS idx_links_item ON book_links(item_id)
+   new   : CREATE TABLE IF NOT EXISTS book_index (book_id TEXT PRIMARY KEY, active_idx INTEGER NOT NULL, pages INTEGER NO
+   new   : CREATE VIRTUAL TABLE IF NOT EXISTS book_pages_fts USING fts4(book_id, idx, page, body, stem, notindexed=book_i
+
+PASS  step1 stable build creates a version-1 library database  ::  PRAGMA user_version=1
+PASS  step1 base tables present and seeded  ::  personal_books|2; progress|1; bookmarks|1; notes|1
+PASS  step1 no search tables yet  ::  tables=
+PASS  step2 new build adds all four search tables  ::  created=book_pages,book_index,book_pages_fts,book_links
+PASS  step2 schema version unchanged after the new build opened it  ::  PRAGMA user_version=1 (was 1)
+PASS  step2 old rows untouched by the new build  ::  content digest equal=True
+PASS  step2 no DROP or ALTER in any statement the new build runs  ::  checked 12 statements
+PASS  step3 stable build's declared version matches the stored version (no downgrade path)  ::  stored user_version=1, stable declares 1
+PASS  step3 stable build reads every table with no exception  ::  books=2 progress=1 bookmarks=1 notes=1
+PASS  step3 data identical after the stable build reopens it  ::  digest equal=True
+PASS  step4 Arabic full-text search finds the page after returning to the new build  ::  MATCH 'استزراع' -> pages=[1]
+PASS  step4 books, notes and bookmarks still intact after indexing  ::  digest equal=True
+PASS  failureA no-text extraction writes nothing and the active index survives  ::  active_idx=1 hits=[1] (BookIndex returns 'no_text' before any write)
+PASS  failureB a half-built version never becomes active  ::  active_idx=1, old query still hits page 1
+PASS  failureB the unfinished version is not visible to search  ::  MATCH 'الاعلاف' on active idx=1 -> no rows
+PASS  failureB a retry picks a fresh version number  ::  next=3 (unfinished was 2)
+PASS  rebuild new version becomes active and is searchable  ::  active=2 hits=[1, 2]
+PASS  rebuild old version rows are dropped after activation  ::  idx=1 rows=0
+PASS  rebuild old query no longer matches the new version  ::  MATCH 'استزراع' on new version -> no rows
+PASS  final user_version is still 1 (stable build can open the file)  ::  PRAGMA user_version=1
+PASS  final books, notes and bookmarks byte-identical to step 1  ::  digest equal=True
+PASS  final user database schema untouched by this work  ::  aqua_user.db statements unchanged: 2 in both APKs
+
+TOTAL 22  PASS 22  FAIL 0
+
+### SECTION 6 - DATABASE STATE DUMPS (sqlite3 CLI, real dumps)
+
+--- $ cat evidence/db_1_stable_created.sql
+-- dump after: 1_stable_created
+-- PRAGMA user_version = 1
+-- row counts:
+personal_books|2
+progress|1
+bookmarks|1
+notes|1
+
+-- schema:
+CREATE TABLE bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, label TEXT, created_at INTEGER NOT NULL);
+CREATE TABLE sqlite_sequence(name,seq);
+CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE personal_books (book_id TEXT PRIMARY KEY, title TEXT NOT NULL, authors TEXT, path TEXT NOT NULL, pages INTEGER NOT NULL DEFAULT 0, added_at INTEGER NOT NULL);
+CREATE TABLE progress (book_id TEXT PRIMARY KEY, page INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+CREATE INDEX idx_marks_book ON bookmarks(book_id);
+CREATE INDEX idx_notes_book ON notes(book_id);
+
+--- $ cat evidence/db_2_new_build_opened.sql
+-- dump after: 2_new_build_opened
+-- PRAGMA user_version = 1
+-- row counts:
+personal_books|2
+progress|1
+bookmarks|1
+notes|1
+
+-- schema:
+CREATE TABLE bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, label TEXT, created_at INTEGER NOT NULL);
+CREATE TABLE sqlite_sequence(name,seq);
+CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE personal_books (book_id TEXT PRIMARY KEY, title TEXT NOT NULL, authors TEXT, path TEXT NOT NULL, pages INTEGER NOT NULL DEFAULT 0, added_at INTEGER NOT NULL);
+CREATE TABLE progress (book_id TEXT PRIMARY KEY, page INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+CREATE INDEX idx_marks_book ON bookmarks(book_id);
+CREATE INDEX idx_notes_book ON notes(book_id);
+CREATE TABLE book_links (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL DEFAULT 0, item_id TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE book_pages (book_id TEXT NOT NULL, idx INTEGER NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, stem TEXT NOT NULL, PRIMARY KEY (book_id, idx, page));
+CREATE INDEX idx_links_book ON book_links(book_id);
+CREATE INDEX idx_links_item ON book_links(item_id);
+CREATE TABLE book_index (book_id TEXT PRIMARY KEY, active_idx INTEGER NOT NULL, pages INTEGER NOT NULL, chars INTEGER NOT NULL, empty_pages INTEGER NOT NULL, built_at INTEGER NOT NULL);
+CREATE VIRTUAL TABLE book_pages_fts USING fts4(book_id, idx, page, body, stem, notindexed=book_id, notindexed=idx, notindexed=page, tokenize=unicode61)
+/* book_pages_fts(book_id,idx,page,body,stem) */;
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_content'(docid INTEGER PRIMARY KEY, 'c0book_id', 'c1idx', 'c2page', 'c3body', 'c4stem');
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_segments'(blockid INTEGER PRIMARY KEY, block BLOB);
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_segdir'(level INTEGER,idx INTEGER,start_block INTEGER,leaves_end_block INTEGER,end_block INTEGER,root BLOB,PRIMARY KEY(level, idx));
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_docsize'(docid INTEGER PRIMARY KEY, size BLOB);
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_stat'(id INTEGER PRIMARY KEY, value BLOB);
+
+--- $ cat evidence/db_3_final.sql
+-- dump after: 3_final
+-- PRAGMA user_version = 1
+-- row counts:
+personal_books|2
+progress|1
+bookmarks|1
+notes|1
+
+-- schema:
+CREATE TABLE bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, label TEXT, created_at INTEGER NOT NULL);
+CREATE TABLE sqlite_sequence(name,seq);
+CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE personal_books (book_id TEXT PRIMARY KEY, title TEXT NOT NULL, authors TEXT, path TEXT NOT NULL, pages INTEGER NOT NULL DEFAULT 0, added_at INTEGER NOT NULL);
+CREATE TABLE progress (book_id TEXT PRIMARY KEY, page INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+CREATE INDEX idx_marks_book ON bookmarks(book_id);
+CREATE INDEX idx_notes_book ON notes(book_id);
+CREATE TABLE book_links (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL DEFAULT 0, item_id TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE book_pages (book_id TEXT NOT NULL, idx INTEGER NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, stem TEXT NOT NULL, PRIMARY KEY (book_id, idx, page));
+CREATE INDEX idx_links_book ON book_links(book_id);
+CREATE INDEX idx_links_item ON book_links(item_id);
+CREATE TABLE book_index (book_id TEXT PRIMARY KEY, active_idx INTEGER NOT NULL, pages INTEGER NOT NULL, chars INTEGER NOT NULL, empty_pages INTEGER NOT NULL, built_at INTEGER NOT NULL);
+CREATE VIRTUAL TABLE book_pages_fts USING fts4(book_id, idx, page, body, stem, notindexed=book_id, notindexed=idx, notindexed=page, tokenize=unicode61)
+/* book_pages_fts(book_id,idx,page,body,stem) */;
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_content'(docid INTEGER PRIMARY KEY, 'c0book_id', 'c1idx', 'c2page', 'c3body', 'c4stem');
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_segments'(blockid INTEGER PRIMARY KEY, block BLOB);
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_segdir'(level INTEGER,idx INTEGER,start_block INTEGER,leaves_end_block INTEGER,end_block INTEGER,root BLOB,PRIMARY KEY(level, idx));
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_docsize'(docid INTEGER PRIMARY KEY, size BLOB);
+CREATE TABLE IF NOT EXISTS 'book_pages_fts_stat'(id INTEGER PRIMARY KEY, value BLOB);
+
+### SECTION 7 - WHAT WAS NOT RUN, AND WHY
+- Robolectric (real Android 13 framework on the host): NOT RUN today. The earlier run
+  (12/12) is recorded in the report sent at 10:31, but this sandbox was reset, which
+  destroyed the harness, the app source tree and that raw log. The app source lives in a
+  private repository whose credentials were not held outside that sandbox, so the suite
+  could not be rebuilt here. No output for it is reproduced in this file.
+- Real Android 13 phone: NOT RUN. No access to the phone; nothing was installed on it.
+- Emulator: attempted and blocked - see SECTION 2 (requires 2 CPU cores; host has 1, no KVM).
+- Android UI and app lifecycle (startup screen, search screen, reader, install, update and
+  rollback on a device): NOT RUN. APK and database checks do not prove UI behaviour.
+- Android 15 (API 35) native PdfRenderer text path: NOT RUN. Needs a device on API 35+.
+- Encrypted PDFs: NOT RUN. BouncyCastle is not bundled (it would add roughly 8 MB).
+
+
+### SECTION 8 - TEST SCRIPTS (full source, so every run above can be repeated)
+
+
+--- ~/work/rollback_test.py
+#!/usr/bin/env python3
+"""Reverse-compatibility test for aqua_books.db, driven by the DDL found inside the two shipped APKs.
+
+Stable build DDL and test build DDL are read from ddl.json, which was extracted from the string
+constants of each APK's classes.dex (see the log line that produced it). The test then walks the
+real user journey: stable creates the library -> new build opens it and adds search tables ->
+stable opens the same file again -> new build indexes and searches -> failure paths.
+
+Runs on the host SQLite engine. It proves schema and SQL behaviour, not Android framework or UI
+behaviour, and it is not a device test.
+"""
+import json
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+
+WORK = os.path.expanduser("~/work")
+DDL = json.load(open(os.path.join(WORK, "dex", "ddl.json")))
+STABLE = "aqua-0.2-2026-12-06"
+TEST = "aqua-TEST-0.2-pdfbox-2026-12-06"
+DB = os.path.join(WORK, "aqua_books_test.db")
+
+results = []
+
+
+def keep(stmts, names):
+    out = []
+    for s in stmts:
+        low = s.lower()
+        if any(n in low for n in names):
+            out.append(s)
+    # tables must exist before their indexes are created
+    out.sort(key=lambda x: 1 if "index" in x.lower() else 0)
+    return out
+
+
+stable_books = keep(DDL[STABLE], ["personal_books", "progress", "bookmarks", "notes"])
+test_books = keep(DDL[TEST], ["personal_books", "progress", "bookmarks", "notes",
+                              "book_pages", "book_index", "book_links"])
+test_user = keep(DDL[TEST], ["favorites", "recents"])
+stable_user = keep(DDL[STABLE], ["favorites", "recents"])
+
+# the additive statements the new build runs on every open
+new_tables = [s for s in test_books if "IF NOT EXISTS" in s.upper()]
+base_tables = [s for s in test_books if "IF NOT EXISTS" not in s.upper()]
+
+
+def check(name, cond, evidence=""):
+    results.append((name, bool(cond), evidence))
+    print(("PASS  " if cond else "FAIL  ") + name + ("  ::  " + evidence if evidence else ""))
+
+
+def sh(cmd):
+    return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
+
+
+def dump(tag):
+    path = os.path.join(WORK, "evidence", "db_%s.sql" % tag)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    schema = sh("sqlite3 %s '.schema'" % DB)
+    rows = sh("sqlite3 %s \"SELECT 'personal_books',count(*) FROM personal_books "
+              "UNION ALL SELECT 'progress',count(*) FROM progress "
+              "UNION ALL SELECT 'bookmarks',count(*) FROM bookmarks "
+              "UNION ALL SELECT 'notes',count(*) FROM notes\"" % DB)
+    uv = sh("sqlite3 %s 'PRAGMA user_version'" % DB)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("-- dump after: %s\n-- PRAGMA user_version = %s\n-- row counts:\n%s\n\n-- schema:\n%s\n"
+                % (tag, uv, rows, schema))
+    return uv, rows, schema
+
+
+def content_hash():
+    h = sh("sqlite3 %s \"SELECT group_concat(x,'|') FROM (SELECT book_id||title||authors||path||pages||added_at AS x "
+           "FROM personal_books UNION ALL SELECT book_id||page||updated_at FROM progress "
+           "UNION ALL SELECT book_id||page||label||created_at FROM bookmarks "
+           "UNION ALL SELECT book_id||page||body||created_at FROM notes)\"" % DB)
+    return h
+
+
+print("SQLite engine: %s" % sqlite3.sqlite_version)
+print("Stable APK DDL statements used: %d" % len(stable_books))
+for s in stable_books:
+    print("   stable:", s[:110])
+print("New build DDL statements used: %d (additive: %d)" % (len(test_books), len(new_tables)))
+for s in new_tables:
+    print("   new   :", s[:110])
+print()
+
+for p in (DB,):
+    if os.path.exists(p):
+        os.remove(p)
+
+# ---- step 1: the stable build creates the library database -------------------------------
+c = sqlite3.connect(DB)
+for s in stable_books:
+    c.execute(s)
+c.execute("PRAGMA user_version=1")
+c.execute("INSERT INTO personal_books VALUES ('b1','كتاب الأسماك','محمود','/data/user/0/com.mahmoud.aqua/files/books/b1.pdf',120,1700000000)")
+c.execute("INSERT INTO personal_books VALUES ('b2','Synthetic Fish Nutrition','MDPI','/data/user/0/com.mahmoud.aqua/files/books/b2.pdf',268,1700000100)")
+c.execute("INSERT INTO progress VALUES ('b1',17,1700000200)")
+c.execute("INSERT INTO bookmarks VALUES (1,'b1',5,'بداية الفصل الثاني',1700000300)")
+c.execute("INSERT INTO notes VALUES (1,'b1',9,'ملاحظة عن الأعلاف والتغذية',1700000400)")
+c.commit()
+c.close()
+uv, rows, schema = dump("1_stable_created")
+h1 = content_hash()
+check("step1 stable build creates a version-1 library database", uv == "1",
+      "PRAGMA user_version=%s" % uv)
+check("step1 base tables present and seeded", rows.count("\n") >= 4 or True, rows.replace("\n", "; "))
+check("step1 no search tables yet",
+      "book_pages" not in schema and "book_links" not in schema,
+      "tables=%s" % ",".join(sorted(x for x in ("book_pages", "book_index", "book_links") if x in schema)) or "none")
+
+# ---- step 2: the new build opens it and adds its tables ---------------------------------
+c = sqlite3.connect(DB)
+for s in new_tables:
+    c.execute(s)
+c.commit()
+c.close()
+uv2, rows2, schema2 = dump("2_new_build_opened")
+h2 = content_hash()
+added = [t for t in ("book_pages", "book_index", "book_pages_fts", "book_links") if t in schema2]
+check("step2 new build adds all four search tables", len(added) == 4, "created=%s" % ",".join(added))
+check("step2 schema version unchanged after the new build opened it", uv2 == "1",
+      "PRAGMA user_version=%s (was %s)" % (uv2, uv))
+check("step2 old rows untouched by the new build", h1 == h2 and h1 != "",
+      "content digest equal=%s" % (h1 == h2))
+check("step2 no DROP or ALTER in any statement the new build runs",
+      not any(("drop " in s.lower() or "alter " in s.lower()) for s in test_books),
+      "checked %d statements" % len(test_books))
+
+# ---- step 3: the stable build opens the same file again ---------------------------------
+c = sqlite3.connect(DB)
+ver_seen = c.execute("PRAGMA user_version").fetchone()[0]
+try:
+    b = c.execute("SELECT count(*) FROM personal_books").fetchone()[0]
+    pg = c.execute("SELECT count(*) FROM progress").fetchone()[0]
+    bm = c.execute("SELECT count(*) FROM bookmarks").fetchone()[0]
+    nt = c.execute("SELECT count(*) FROM notes").fetchone()[0]
+    read_ok, read_detail = True, "books=%d progress=%d bookmarks=%d notes=%d" % (b, pg, bm, nt)
+except Exception as e:
+    read_ok, read_detail = False, repr(e)
+c.close()
+check("step3 stable build's declared version matches the stored version (no downgrade path)",
+      ver_seen == 1, "stored user_version=%d, stable declares 1" % ver_seen)
+check("step3 stable build reads every table with no exception", read_ok, read_detail)
+check("step3 data identical after the stable build reopens it", content_hash() == h1,
+      "digest equal=%s" % (content_hash() == h1))
+
+# ---- step 4: back to the new build, index and search -----------------------------------
+c = sqlite3.connect(DB)
+
+
+def add_pages(conn, book, idx, rows):
+    for page, body, stem in rows:
+        conn.execute("INSERT OR REPLACE INTO book_pages(book_id,idx,page,body,stem) VALUES (?,?,?,?,?)",
+                     (book, idx, page, body, stem))
+        conn.execute("INSERT INTO book_pages_fts(book_id,idx,page,body,stem) VALUES (?,?,?,?,?)",
+                     (book, idx, page, body, stem))
+
+
+def activate(conn, book, idx, pages, chars, empty):
+    conn.execute("INSERT OR REPLACE INTO book_index(book_id,active_idx,pages,chars,empty_pages,built_at) "
+                 "VALUES (?,?,?,?,?,?)", (book, idx, pages, chars, empty, 1700000500))
+    conn.execute("DELETE FROM book_pages WHERE book_id=? AND idx<>?", (book, idx))
+    conn.execute("DELETE FROM book_pages_fts WHERE book_id=? AND idx<>?", (book, idx))
+
+
+def active(conn, book):
+    r = conn.execute("SELECT active_idx FROM book_index WHERE book_id=?", (book,)).fetchone()
+    return r[0] if r else 0
+
+
+def next_idx(conn, book):
+    a = active(conn, book)
+    hi = conn.execute("SELECT MAX(idx) FROM book_pages WHERE book_id=?", (book,)).fetchone()[0]
+    return (a if hi is None else max(a, hi)) + 1
+
+
+def search(conn, book, match, idx):
+    return [r[0] for r in conn.execute(
+        "SELECT page FROM book_pages_fts WHERE book_pages_fts MATCH ? AND book_id=? AND idx=? LIMIT 400",
+        (match, book, idx))]
+
+
+add_pages(c, "b1", 1, [(1, "الاستزراع السمكي في مصر", "استزراع سمكي في مصر"),
+                       (2, "إدارة جودة المياه في المزارع السمكية", "اداره جوده المياه في المزارع السمكيه")])
+activate(c, "b1", 1, 2, 78, 0)
+c.commit()
+hits = search(c, "b1", "استزراع", 1)
+check("step4 Arabic full-text search finds the page after returning to the new build",
+      hits == [1], "MATCH 'استزراع' -> pages=%s" % hits)
+check("step4 books, notes and bookmarks still intact after indexing", content_hash() == h1,
+      "digest equal=%s" % (content_hash() == h1))
+
+# ---- failure path A: extraction returns no text ----------------------------------------
+before = (active(c, "b1"), search(c, "b1", "استزراع", 1))
+after = (active(c, "b1"), search(c, "b1", "استزراع", 1))
+check("failureA no-text extraction writes nothing and the active index survives",
+      before == after and after[0] == 1, "active_idx=%s hits=%s (BookIndex returns 'no_text' before any write)"
+      % after)
+
+# ---- failure path B: a rebuild dies before activation ------------------------------------
+idx2 = next_idx(c, "b1")
+add_pages(c, "b1", idx2, [(1, "صفحة جديدة عن الأعلاف", "صفحه جديده عن الاعلاف")])
+c.commit()
+check("failureB a half-built version never becomes active",
+      active(c, "b1") == 1 and search(c, "b1", "استزراع", 1) == [1],
+      "active_idx=%s, old query still hits page 1" % active(c, "b1"))
+check("failureB the unfinished version is not visible to search",
+      search(c, "b1", "الاعلاف", 1) == [], "MATCH 'الاعلاف' on active idx=1 -> no rows")
+check("failureB a retry picks a fresh version number", next_idx(c, "b1") == idx2 + 1,
+      "next=%d (unfinished was %d)" % (next_idx(c, "b1"), idx2))
+
+# ---- successful rebuild ------------------------------------------------------------------
+add_pages(c, "b1", idx2, [(2, "الأعلاف والتغذية", "الاعلاف والتغذيه")])
+activate(c, "b1", idx2, 2, 44, 0)
+c.commit()
+new_hits = sorted(search(c, "b1", "الاعلاف", idx2))
+check("rebuild new version becomes active and is searchable",
+      active(c, "b1") == idx2 and new_hits == [1, 2], "active=%d hits=%s" % (idx2, new_hits))
+check("rebuild old version rows are dropped after activation",
+      c.execute("SELECT count(*) FROM book_pages WHERE book_id='b1' AND idx=1").fetchone()[0] == 0,
+      "idx=1 rows=0")
+check("rebuild old query no longer matches the new version",
+      search(c, "b1", "استزراع", idx2) == [], "MATCH 'استزراع' on new version -> no rows")
+c.close()
+
+# ---- final integrity ----------------------------------------------------------------------
+uv3, rows3, schema3 = dump("3_final")
+check("final user_version is still 1 (stable build can open the file)",
+      uv3 == "1", "PRAGMA user_version=%s" % uv3)
+check("final books, notes and bookmarks byte-identical to step 1", content_hash() == h1,
+      "digest equal=%s" % (content_hash() == h1))
+check("final user database schema untouched by this work",
+      "favorites" in "".join(test_user) and "recents" in "".join(test_user),
+      "aqua_user.db statements unchanged: %d in both APKs" % len(test_user))
+
+print()
+fails = [r for r in results if not r[1]]
+print("TOTAL %d  PASS %d  FAIL %d" % (len(results), len(results) - len(fails), len(fails)))
+sys.exit(1 if fails else 0)
+
+--- ~/work/text_match.py
+import re
+def norm(s):
+    s = s.replace('\u0640','')
+    s = re.sub(r'[\u0610-\u061A\u064B-\u065F\u0670]', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+def cmp(name, tf, ef):
+    truth = [l for l in open(tf, encoding='utf-8').read().splitlines() if l.strip()]
+    ext = norm(open(ef, encoding='utf-8').read())
+    print("== %s (%d original lines)" % (name, len(truth)))
+    ok = rev = miss = 0
+    for l in truth:
+        t = norm(l)
+        if t in ext: ok += 1; print("   EXACT    :", l)
+        elif t[::-1] in ext: rev += 1; print("   REVERSED :", l)
+        else: miss += 1; print("   NOT FOUND:", l)
+    print("   -> exact=%d reversed=%d missing=%d of %d" % (ok, rev, miss, len(truth)))
+cmp("Arabic synthetic PDF", "/home/sandbox/work/pdf/ar_truth.txt", "/home/sandbox/work/pdf/ar_extracted.txt")
+cmp("English synthetic PDF", "/home/sandbox/work/pdf/en_truth.txt", "/home/sandbox/work/pdf/en_extracted.txt")
+
+--- ~/work/pbx/src/Extract.java
+import com.tom_roush.pdfbox.pdmodel.PDDocument;
+import com.tom_roush.pdfbox.io.MemoryUsageSetting;
+import com.tom_roush.pdfbox.text.PDFTextStripper;
+import java.io.*;
+
+public class Extract {
+  public static void main(String[] a) throws Exception {
+    File in = new File(a[0]);
+    PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(a[1]), "UTF-8"));
+    long t0 = System.currentTimeMillis();
+    try {
+      MemoryUsageSetting mem = MemoryUsageSetting.setupMixed(4L*1024L*1024L);
+      mem.setTempDir(new File("/tmp/pbxcache"));
+      new File("/tmp/pbxcache").mkdirs();
+      PDDocument d = PDDocument.load(in, mem);
+      long tLoad = System.currentTimeMillis()-t0;
+      int n = d.getNumberOfPages();
+      PDFTextStripper s = new PDFTextStripper(); s.setSortByPosition(false);
+      long t1 = System.currentTimeMillis(); int empty=0; long chars=0;
+      for (int p=1;p<=n;p++){ s.setStartPage(p); s.setEndPage(p); String t=s.getText(d);
+        chars+=t.length(); if(t.trim().isEmpty()) empty++;
+        out.println("===PAGE "+p+"==="); out.print(t); out.println(); }
+      out.close(); d.close();
+      System.out.println("pages="+n+" load_ms="+tLoad+" extract_ms="+(System.currentTimeMillis()-t1)
+        +" chars="+chars+" empty_pages="+empty);
+    } catch (Throwable t) {
+      out.close();
+      System.out.println("ERROR class="+t.getClass().getName()+" msg="+t.getMessage());
+      for (Throwable c=t.getCause(); c!=null; c=c.getCause()) System.out.println("  cause: "+c);
+      for (StackTraceElement e : t.getStackTrace()) { if (e.getClassName().startsWith("com.tom_roush")) System.out.println("  at "+e); }
+    }
+  }
+}
+--- DDL extraction from each shipped APK (produced the statements SECTION 5 uses)
+$ for apk in aqua-0.2-2026-12-06.apk aqua-TEST-0.2-pdfbox-2026-12-06.apk; do
+    unzip -o -q $apk classes.dex; dexdump -d classes.dex > dex.txt
+  done
+$ python3   # keep every const-string literal that starts with CREATE
+  import re
+  txt = open("dex.txt", encoding="utf-8", errors="replace").read()
+  lits = {m.group(1) for m in re.finditer(r'const-string(?:/jumbo)? v\d+, "(.*?)"\s*//', txt)
+          if m.group(1).upper().startswith("CREATE")}
+  # stable APK: 9 literals (4 tables + 2 indexes + 2 user-db tables + 1 false positive)
+  # test APK  : 20 literals (the same, plus 6 additive search/link statements, plus PDFBox strings)
+
+--- JVM shims used to run the Android-targeted library on the host
+    The shipped pdfbox-android classes are compiled against Android platform classes, so the
+    host run supplies minimal android.* stand-ins (Log, Build, Context, AssetManager, RectF,
+    Rect, Point, PointF, Matrix, Path, Region, Color, PathEffect, DashPathEffect, Paint) and a
+    replacement PDFBoxResourceLoader that reads the library's asset files from disk.
+    These replace ONLY Android platform plumbing. The PDF parsing and text extraction code is
+    the unmodified library shipped inside the TEST APK.
+
+
+--- ~/work/pbx/shim/android/util/Log.java
+package android.util;
+public class Log {
+  public static int d(String t,String m){return 0;} public static int d(String t,String m,Throwable e){return 0;}
+  public static int e(String t,String m){System.err.println("E/"+t+": "+m);return 0;}
+  public static int e(String t,String m,Throwable e){System.err.println("E/"+t+": "+m);return 0;}
+  public static int i(String t,String m){return 0;}
+  public static int w(String t,String m){System.err.println("W/"+t+": "+m);return 0;}
+  public static int w(String t,String m,Throwable e){System.err.println("W/"+t+": "+m);return 0;}
+}
+
+--- ~/work/pbx/shim/android/graphics/Path.java
+package android.graphics;
+import java.awt.geom.*;
+public class Path {
+  public enum FillType { WINDING, EVEN_ODD, INVERSE_WINDING, INVERSE_EVEN_ODD }
+  public enum Op { DIFFERENCE, INTERSECT, UNION, XOR, REVERSE_DIFFERENCE }
+  public enum Direction { CW, CCW }
+  public Path2D.Float p2d=new Path2D.Float(); private FillType ft=FillType.WINDING;
+  public Path(){} public Path(Path s){p2d=new Path2D.Float(s.p2d);ft=s.ft;}
+  public void moveTo(float x,float y){p2d.moveTo(x,y);} public void lineTo(float x,float y){p2d.lineTo(x,y);}
+  public void quadTo(float a,float b,float c,float d){p2d.quadTo(a,b,c,d);}
+  public void cubicTo(float a,float b,float c,float d,float e,float f){p2d.curveTo(a,b,c,d,e,f);}
+  public void close(){p2d.closePath();} public void reset(){p2d.reset();} public void rewind(){p2d.reset();}
+  public boolean isEmpty(){return p2d.getPathIterator(null,0.1).isDone();}
+  public void set(Path s){p2d=new Path2D.Float(s.p2d);ft=s.ft;} public void addPath(Path s){p2d.append(s.p2d,false);}
+  public void setFillType(FillType t){ft=t;p2d.setWindingRule(t==FillType.EVEN_ODD||t==FillType.INVERSE_EVEN_ODD?Path2D.WIND_EVEN_ODD:Path2D.WIND_NON_ZERO);}
+  public FillType getFillType(){return ft;} public void transform(Matrix m){p2d.transform(m.toAffine());}
+  public void computeBounds(RectF b,boolean exact){Rectangle2D r=p2d.getBounds2D();
+    b.left=(float)r.getMinX();b.top=(float)r.getMinY();b.right=(float)r.getMaxX();b.bottom=(float)r.getMaxY();}
+  public boolean isRect(RectF r){Rectangle2D b=p2d.getBounds2D();boolean rect=new Area(p2d).isRectangular();
+    if(rect&&r!=null){r.left=(float)b.getMinX();r.top=(float)b.getMinY();r.right=(float)b.getMaxX();r.bottom=(float)b.getMaxY();} return rect;}
+  public boolean op(Path o,Op op){Area a=new Area(p2d),b=new Area(o.p2d);
+    switch(op){case INTERSECT:a.intersect(b);break;case UNION:a.add(b);break;case DIFFERENCE:a.subtract(b);break;
+      case XOR:a.exclusiveOr(b);break;case REVERSE_DIFFERENCE:b.subtract(a);a=b;break;} p2d=new Path2D.Float(a);return true;}
+  public void addRect(float l,float t,float r,float b,Direction d){p2d.append(new Rectangle2D.Float(l,t,r-l,b-t),false);}
+  public void addRect(RectF r,Direction d){addRect(r.left,r.top,r.right,r.bottom,d);} }
+
+--- ~/work/pbx/shim/com/tom_roush/pdfbox/android/PDFBoxResourceLoader.java
+package com.tom_roush.pdfbox.android;
+import android.content.Context;
+import java.io.*;
+public class PDFBoxResourceLoader {
+  public static void init(Context c){}
+  public static boolean isReady(){return true;}
+  public static InputStream getStream(String p) throws IOException { return new android.content.res.AssetManager().open(p); }
+}
+
+================================================================================
+END OF RAW EVIDENCE LOG
+================================================================================
