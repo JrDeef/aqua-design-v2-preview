@@ -1,0 +1,312 @@
+AQUA - SUPPLEMENTARY RAW LOGS (corrective review, 2026-12-06)
+==============================================================================
+Every block below is verbatim output of the command printed above it.
+Nothing here is paraphrased or reconstructed.
+
+##############################################################################
+# 1. Robolectric: real app code creates the schema, seeds, closes and reopens (SDK 33)
+# command: cd ~/aqua-verify && mvn -B -f pom-test.xml test -Dtest='DbAppTest,IndexLifecycleTest'
+##############################################################################
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< verify:aqua-verify-test >-----------------------
+[INFO] Building aqua-verify-test 1
+[INFO]   from pom-test.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ aqua-verify-test ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ aqua-verify-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aqua-verify-test ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ aqua-verify-test ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug target 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ aqua-verify-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running aqua.DbAppTest
+WARNING: No manifest file found at ./AndroidManifest.xml.
+Falling back to the Android OS resources only.
+To remove this warning, annotate your test class with @Config(manifest=Config.NONE).
+No such manifest file: ./AndroidManifest.xml
+EVID|db_path|/tmp/aqua-shared/db1/aqua_books.db
+EVID|schema_before|[schema] count=13
+EVID|schema_before|5:index 14:idx_links_book 50:CREATE INDEX idx_links_book ON book_links(book_id)
+EVID|schema_before|5:index 14:idx_links_item 50:CREATE INDEX idx_links_item ON book_links(item_id)
+EVID|schema_before|5:index 14:idx_marks_book 49:CREATE INDEX idx_marks_book ON bookmarks(book_id)
+EVID|schema_before|5:index 14:idx_notes_book 45:CREATE INDEX idx_notes_book ON notes(book_id)
+EVID|schema_before|5:table 16:android_metadata 43:CREATE TABLE android_metadata (locale TEXT)
+EVID|schema_before|5:table 10:book_index 184:CREATE TABLE book_index (book_id TEXT PRIMARY KEY, active_idx INTEGER NOT NULL, pages INTEGER NOT NULL, chars INTEGER NOT NULL, empty_pages INTEGER NOT NULL, built_at INTEGER NOT NULL)
+EVID|schema_before|5:table 10:book_links 170:CREATE TABLE book_links (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL DEFAULT 0, item_id TEXT NOT NULL, created_at INTEGER NOT NULL)
+EVID|schema_before|5:table 10:book_pages 166:CREATE TABLE book_pages (book_id TEXT NOT NULL, idx INTEGER NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, stem TEXT NOT NULL, PRIMARY KEY (book_id, idx, page))
+EVID|schema_before|5:table 14:book_pages_fts 151:CREATE VIRTUAL TABLE book_pages_fts USING fts4(book_id, idx, page, body, stem, notindexed=book_id, notindexed=idx, notindexed=page, tokenize=unicode61)
+EVID|schema_before|5:table 9:bookmarks 148:CREATE TABLE bookmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, label TEXT, created_at INTEGER NOT NULL)
+EVID|schema_before|5:table 5:notes 152:CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL, page INTEGER NOT NULL, body TEXT NOT NULL, created_at INTEGER NOT NULL)
+EVID|schema_before|5:table 14:personal_books 170:CREATE TABLE personal_books (book_id TEXT PRIMARY KEY, title TEXT NOT NULL, authors TEXT, path TEXT NOT NULL, pages INTEGER NOT NULL DEFAULT 0, added_at INTEGER NOT NULL)
+EVID|schema_before|5:table 8:progress 100:CREATE TABLE progress (book_id TEXT PRIMARY KEY, page INTEGER NOT NULL, updated_at INTEGER NOT NULL)
+EVID|user_version_after_create|1
+EVID|table_present|personal_books=1
+EVID|table_present|progress=1
+EVID|table_present|bookmarks=1
+EVID|table_present|notes=1
+EVID|table_present|book_pages=1
+EVID|table_present|book_index=1
+EVID|table_present|book_links=1
+EVID|table_present|book_pages_fts=1
+EVID|rows_after_seed|[personal_books] count=2
+EVID|rows_after_seed|book_id=2:b1|title=12:???? ???????|authors=5:?????|path=19:/files/books/b1.pdf|pages=3:120|added_at=13:1796552116743
+EVID|rows_after_seed|book_id=2:b2|title=24:Synthetic Fish Nutrition|authors=\N|path=19:/files/books/b2.pdf|pages=3:268|added_at=13:1796552116754
+EVID|rows_after_seed|[progress] count=1
+EVID|rows_after_seed|book_id=2:b1|page=2:17|updated_at=13:1796552116755
+EVID|rows_after_seed|[bookmarks] count=1
+EVID|rows_after_seed|id=1:1|book_id=2:b1|page=1:5|label=\N|created_at=13:1796552116755
+EVID|rows_after_seed|[notes] count=1
+EVID|rows_after_seed|id=1:1|book_id=2:b1|page=1:9|body=26:?????? ?? ??????? ????????|created_at=13:1796552116755
+EVID|digest_after_seed|41fdc9a5347977a09e7e0ef2cd6dd698a5fc84a2dffc38406608684ebf9575c4
+EVID|user_version_after_reopen|1
+EVID|digest_after_reopen|41fdc9a5347977a09e7e0ef2cd6dd698a5fc84a2dffc38406608684ebf9575c4
+EVID|schema_identical|true
+EVID|app_read_personalBooks|2
+EVID|digest_third_open|41fdc9a5347977a09e7e0ef2cd6dd698a5fc84a2dffc38406608684ebf9575c4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.464 s -- in aqua.DbAppTest
+[INFO] Running aqua.IndexLifecycleTest
+EVID|v1|next=1 active=1 tilapia=[1] ammonia=[2]
+EVID|half_built|v2=2 active=1 rows_v2=1 feed_on_active=[] tilapia=[1]
+EVID|retry_version|v3=3 (v2 was 2)
+EVID|activated|active=3 other_version_rows=0 feed=[2] tilapia=[1]
+EVID|after_clear|active=0 pages=0 index_rows=0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in aqua.IndexLifecycleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.354 s
+[INFO] Finished at: 2026-12-06T12:15:17+02:00
+[INFO] ------------------------------------------------------------------------
+
+##############################################################################
+# 2. Cross-version phase A: the STABLE build's own BooksDb creates the database
+# command: cd ~/aqua-verify-stable && mvn -B -f pom-stable.xml test -Dtest=StableDbTest -Dphase=A
+##############################################################################
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< verify:aqua-verify-stable >----------------------
+[INFO] Building aqua-verify-stable 1
+[INFO]   from pom-stable.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ aqua-verify-stable ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify-stable/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ aqua-verify-stable ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aqua-verify-stable ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify-stable/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ aqua-verify-stable ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug target 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ aqua-verify-stable ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running aqua.StableDbTest
+EVID|phase|A db=/tmp/aqua-shared/cross/aqua_books.db exists=true
+EVID|stable_user_version|1
+EVID|stable_table|personal_books=1
+EVID|stable_table|progress=1
+EVID|stable_table|bookmarks=1
+EVID|stable_table|notes=1
+EVID|stable_table|book_pages=0
+EVID|stable_table|book_links=0
+EVID|phaseA_digest|acf60cf01a5fe6859730336b75869f9c926eaec06fb5417d897f8acc480f87f5
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.306 s -- in aqua.StableDbTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.750 s
+[INFO] Finished at: 2026-12-06T12:15:49+02:00
+[INFO] ------------------------------------------------------------------------
+
+##############################################################################
+# 3. Cross-version phase B: the NEW build's own BooksDb opens that file
+# command: cd ~/aqua-verify && mvn -B -f pom-test.xml test -Dtest=CrossVersionTest
+##############################################################################
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< verify:aqua-verify-test >-----------------------
+[INFO] Building aqua-verify-test 1
+[INFO]   from pom-test.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ aqua-verify-test ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ aqua-verify-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aqua-verify-test ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ aqua-verify-test ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug target 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ aqua-verify-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running aqua.CrossVersionTest
+WARNING: No manifest file found at ./AndroidManifest.xml.
+Falling back to the Android OS resources only.
+To remove this warning, annotate your test class with @Config(manifest=Config.NONE).
+No such manifest file: ./AndroidManifest.xml
+EVID|phaseB_user_version|1
+EVID|phaseB_digest|acf60cf01a5fe6859730336b75869f9c926eaec06fb5417d897f8acc480f87f5 expected=acf60cf01a5fe6859730336b75869f9c926eaec06fb5417d897f8acc480f87f5
+EVID|phaseB_search_tables_after_open|4
+EVID|phaseB_index|version=1 hits=1 active=1
+EVID|phaseB_digest_after_index|acf60cf01a5fe6859730336b75869f9c926eaec06fb5417d897f8acc480f87f5
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.309 s -- in aqua.CrossVersionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.938 s
+[INFO] Finished at: 2026-12-06T12:16:00+02:00
+[INFO] ------------------------------------------------------------------------
+
+##############################################################################
+# 4. Cross-version phase C: the STABLE build reopens the modified file
+# command: cd ~/aqua-verify-stable && mvn -B -f pom-stable.xml test -Dtest=StableDbTest -Dphase=C
+##############################################################################
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< verify:aqua-verify-stable >----------------------
+[INFO] Building aqua-verify-stable 1
+[INFO]   from pom-stable.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ aqua-verify-stable ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify-stable/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ aqua-verify-stable ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ aqua-verify-stable ---
+[INFO] skip non existing resourceDirectory /home/sandbox/aqua-verify-stable/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ aqua-verify-stable ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ aqua-verify-stable ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running aqua.StableDbTest
+EVID|phase|C db=/tmp/aqua-shared/cross/aqua_books.db exists=true
+EVID|phaseC_user_version|1
+EVID|phaseC_digest|acf60cf01a5fe6859730336b75869f9c926eaec06fb5417d897f8acc480f87f5 expected=acf60cf01a5fe6859730336b75869f9c926eaec06fb5417d897f8acc480f87f5
+EVID|phaseC_reads|books=2 bookmarks=1 notes=1 progress_b1=17 search_tables_visible=4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.296 s -- in aqua.StableDbTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.102 s
+[INFO] Finished at: 2026-12-06T12:16:09+02:00
+[INFO] ------------------------------------------------------------------------
+
+##############################################################################
+# 5. SQL-level replay, corrected script (16 checks)
+# command: python3 scripts/rollback_test_v2.py
+##############################################################################
+SQL-level replay of the DDL extracted from both APKs
+stable DDL statements: 6   test-build DDL statements: 12 (additive 6)
+SQLite engine: 3.37.2
+
+PASS  step1 stable DDL creates the four library tables  ::  tables=['bookmarks', 'notes', 'personal_books', 'progress', 'sqlite_sequence']
+PASS  step1 stable DDL creates no search tables  ::  search tables present=[]
+PASS  step1 seeded row counts are exactly 2/1/1/1  ::  {'personal_books': 2, 'progress': 1, 'bookmarks': 1, 'notes': 1}
+PASS  step1 stored user_version is 1  ::  PRAGMA user_version=1
+   digest after step1: 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0
+PASS  step2 the new build's additive statements create all four search objects  ::  created=['book_index', 'book_links', 'book_pages', 'book_pages_fts']
+PASS  step2 user_version stays 1  ::  PRAGMA user_version=1
+PASS  step2 user rows are identical row by row after the new build opened the file  ::  digest 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0 -> 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0
+PASS  step2 no DROP or ALTER in any statement the new build runs  ::  checked 12 statements
+PASS  step2 no statement the new build runs rewrites a user table  ::  additive statements=6
+PASS  step3 stable build can read every table without an exception  ::  4 tables read
+PASS  step3 user rows are identical to step 1 after the round trip  ::  digest 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0 -> 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0
+PASS  step4 FTS4 search finds the indexed page  ::  MATCH 'استزراع' -> [1]
+PASS  step4 user rows are untouched by indexing  ::  digest 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0 -> 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0
+PASS  step5 an unactivated version never becomes active  ::  active_idx=1
+PASS  step5 the unactivated version is not searchable  ::  MATCH on active idx -> []
+PASS  step5 the previous version is still searchable  ::  MATCH 'استزراع' idx=1 -> [1]
+
+TOTAL 16  PASS 16  FAIL 0
+final digest: 7253e7d6cce0751381f4784e2805454a212b01caa34b183156e087eca309edb0
+
+##############################################################################
+# 6. Text match v2: raw verdict and declared-normalisation verdict
+# command: python3 scripts/text_match_v2.py 'text_en.pdf: truth vs pdftotext' evidence/text_en_truth.txt evidence/text_en_pdftotext.txt
+##############################################################################
+==============================================================================
+PAIR: text_en.pdf: truth vs pdftotext
+  truth     : evidence/text_en_truth.txt  bytes=161 sha256=b7e13524a47d4e9c26de45517f1ff4952f8eea944201977948cb5b1dfb543183
+  extracted : evidence/text_en_pdftotext.txt  bytes=165 sha256=e01deb0320fd5c7cbc37f08caebc270e09a476f46096788c118fd20b867bf228
+-- VERDICT 1: RAW (no normalisation) --
+  identical_bytes : NO
+  VERDICT: NOT EXACT (raw files differ; this is the honest literal result)
+  raw_lines truth=6 extracted=9
+  raw_lines_identical_at_same_position : 3
+  raw_unified_diff (first 40 lines):
+   --- truth
+   +++ extracted
+   @@ -4 +4,2 @@
+   -Water quality page two
+   +
+   +Water quality page two
+   @@ -6,0 +8,2 @@
+   +
+   +
+  raw_diff_lines_total : 9
+-- VERDICT 2: NORMALISED (tatweel + harakat removed, whitespace collapsed) --
+  normalised_lines truth=6 extracted=6
+  normalised_lines_matched_in_order : 6
+  missing_from_extracted (0):
+  extra_in_extracted (0):
+  VERDICT: IDENTICAL AFTER DECLARED NORMALISATION
+
